@@ -75,13 +75,13 @@ html[data-platform="iphone"] app-constancia .bienvenida-box {
   min-height: 100svh !important;
   height: 100svh !important;
   overflow-y: auto !important;
-  background: linear-gradient(to bottom, #06359c 0 11.5vh, #fff 11.5vh 100%) !important;
+  background: #06359c !important;
 }
 
 html[data-platform="iphone"] app-constancia #recibo-content {
   position: relative !important;
-  min-height: calc(100svh - 11.5vh) !important;
-  margin-top: 11.5vh !important;
+  min-height: calc(100svh - 13.5vh) !important;
+  margin-top: 13.5vh !important;
   padding-top: 7.5vh !important;
   border-radius: 4vh 4vh 0 0 !important;
   box-sizing: border-box !important;
@@ -380,15 +380,31 @@ app-plin .contactos-list {
   /* Safari/iPhone aplica el comprobante corregido directamente, sin depender
      del estado del switch de plataforma. */
   html:root app-constancia .bienvenida-box {
+    position: relative !important;
     min-height: 100svh !important;
     height: 100svh !important;
     overflow-y: auto !important;
-    background: linear-gradient(to bottom, #06359c 0 11.5vh, #fff 11.5vh 100%) !important;
+    background: #fff !important;
+  }
+
+  html:root app-constancia .bienvenida-box::before {
+    content: "" !important;
+    position: absolute !important;
+    z-index: 0 !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: 0 !important;
+    height: 10.5vh !important;
+    pointer-events: none !important;
+    background: #06359c !important;
   }
 
   html:root app-constancia #recibo-content {
-    min-height: calc(100svh - 11.5vh) !important;
-    margin-top: 11.5vh !important;
+    position: relative !important;
+    z-index: 1 !important;
+    min-height: calc(100svh - 10.5vh) !important;
+    margin-top: 10.5vh !important;
+    padding-bottom: calc(3vh + env(safe-area-inset-bottom, 0px)) !important;
   }
 
   /* Baja el contenido de monto y confirmación respetando el área segura del
