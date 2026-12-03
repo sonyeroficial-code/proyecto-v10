@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1796320511841,
+  "timestamp": 1796321605847,
   "index": "/index.html",
   "assetGroups": [
     {
@@ -289,7 +289,7 @@
     "/account-summary-v1.js": "a82b8ecde2ffa2b010092dbf46e6facbe137a289",
     "/bank-transfer-flow-v14.js": "ed8b64be0c3e568d07ba6ae641d76c76ff630607",
     "/login-flow.js": "ec38cd264cc674c7a6acd7492c700f706030f8d1",
-    "/index.html": "cf1401f8cb800925161510a0997d62371b209aa3",
+    "/index.html": "9f956b989111c018d9abf0bbbda8a834b2770dc0",
     "/platform-adaptation-v14.css": "8a774ec53f7e4c1ca329669967ca572ea93e9827",
     "/tools-classic-v2.css": "1ecf40ca1b30ebbad8676cbd44fcab9ae997ea90",
     "/tools-classic-v1.js": "3e8fb95e7f66b58950b8ee99a4ba5bc6daa22cce",
@@ -312,9 +312,9 @@
     "/assets/iconicsnew/cuenta-soporte.svg": "371944b926e3e4dfb5d0535db4c19a03d879e8ab",
     "/assets/iconicsnew/cuenta-terminos.svg": "8e529caefbbaea61e91e64c0fb6a575374b43295",
     "/firebase-auth.js": "fb7e83bf3443346b4d870982b6a65b904feed417",
-    "/user.html": "cf1401f8cb800925161510a0997d62371b209aa3",
-    "/user/index.html": "cf1401f8cb800925161510a0997d62371b209aa3",
-    "/ios-keyboard-login-fix.css": "5380b7f0dd71ddd6320eebc37d85fcec34558f54",
+    "/user.html": "9f956b989111c018d9abf0bbbda8a834b2770dc0",
+    "/user/index.html": "9f956b989111c018d9abf0bbbda8a834b2770dc0",
+    "/ios-keyboard-login-fix.css": "c52cf70e1059b781a5b89742ab2568f2bcabf16e",
     "/ios-keyboard-login-fix.js": "37b7f6c9de2b0414b16dfe1fa52418739cda5b0e"
   },
   "navigationUrls": [
