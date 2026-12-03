@@ -391,6 +391,16 @@ app-plin .contactos-list {
     transform: none !important;
   }
 
+  /* La bienvenida externa empieza después del área de la hora del iPhone.
+     Se descuenta la misma medida abajo para conservar la altura completa. */
+  #bcp-login-flow.lf-user-screen .lf-blue {
+    padding-top: calc(12vh + env(safe-area-inset-top, 0px)) !important;
+  }
+
+  #bcp-login-flow.lf-user-screen .lf-card {
+    height: calc(88dvh - env(safe-area-inset-top, 0px)) !important;
+  }
+
   /* Baja el contenido de monto y confirmación respetando el área segura del
      iPhone, sin agregar fondos ni cubrir el texto superior. */
   #bcp-bank-transfer-flow .bt-content {
