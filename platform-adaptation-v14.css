@@ -388,12 +388,14 @@ app-plin .contactos-list {
     min-height: 100svh !important;
     height: 100svh !important;
     overflow-y: auto !important;
-    background: linear-gradient(to bottom, #06359c 0, #06359c 11.5vh, #fff 11.5vh, #fff 100%) !important;
+    background: #06359c !important;
   }
 
   html:root app-constancia #recibo-content {
-    min-height: calc(100svh - 11.5vh) !important;
-    margin-top: 11.5vh !important;
+    min-height: calc(100svh - 11.5vh + env(safe-area-inset-bottom, 0px)) !important;
+    margin-top: 13.5vh !important;
+    background: #fff !important;
+    transform: translateY(-2vh) !important;
   }
 
   /* Baja el contenido de monto y confirmación respetando el área segura del
