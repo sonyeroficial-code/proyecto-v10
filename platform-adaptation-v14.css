@@ -377,17 +377,17 @@ app-plin .contactos-list {
 /* Ajuste automático exclusivo de Safari/PWA en iPhone. El switch de modo de
    plataforma conserva exactamente su comportamiento original. */
 @supports (-webkit-touch-callout: none) {
-  /* En el comprobante conserva todo el diseño original. Únicamente reduce el
-     espacio azul superior y evita que el fondo azul aparezca debajo. */
-  html:root app-constancia .bienvenida-box {
+  /* En Safari, este ajuste de altura solo pertenece al comprobante iPhone.
+     El comprobante Android conserva intactas sus reglas independientes. */
+  html[data-platform="iphone"]:root app-constancia .bienvenida-box {
     min-height: 100dvh !important;
     height: 100dvh !important;
     padding-bottom: 0 !important;
   }
 
-  html:root app-constancia #recibo-content {
-    min-height: calc(100dvh - 9.4vh) !important;
-    margin-top: 9.4vh !important;
+  html[data-platform="iphone"]:root app-constancia #recibo-content {
+    min-height: calc(100dvh - 9vh) !important;
+    margin-top: 9vh !important;
     transform: none !important;
   }
 
