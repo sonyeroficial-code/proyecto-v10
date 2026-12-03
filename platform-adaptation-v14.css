@@ -404,7 +404,9 @@ app-plin .contactos-list {
   app-home .bienvenida-box::before,
   app-operaciones .bienvenida-box::before,
   app-para-ti .bienvenida-box::before,
-  app-configuracion .bienvenida-box::before {
+  app-configuracion .bienvenida-box::before,
+  app-cuenta .bienvenida-box::before,
+  app-registrar .bienvenida-box::before {
     content: "";
     position: fixed;
     z-index: 2147483000;
