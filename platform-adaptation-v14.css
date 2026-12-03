@@ -377,6 +377,28 @@ app-plin .contactos-list {
 /* Ajuste automático exclusivo de Safari/PWA en iPhone. El switch de modo de
    plataforma conserva exactamente su comportamiento original. */
 @supports (-webkit-touch-callout: none) {
+  /* Las pantallas de monto y confirmación comienzan después del área segura
+     del iPhone. La zona de la hora permanece completamente azul. */
+  #bcp-bank-transfer-flow::before {
+    content: "";
+    position: fixed;
+    z-index: 2147483000;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: env(safe-area-inset-top, 0px);
+    pointer-events: none;
+    background: #002a8d;
+  }
+
+  #bcp-bank-transfer-flow .bt-content {
+    padding-top: calc(2.2vh + env(safe-area-inset-top, 0px)) !important;
+  }
+
+  #bcp-bank-transfer-flow .btc-content {
+    padding-top: calc(2.8vh + env(safe-area-inset-top, 0px)) !important;
+  }
+
   /* En estas pantallas personalizadas, reserva el área de la hora y baja la
      flecha/título sin dejar una franja blanca sobre el encabezado. */
   #account-summary-screen .as-header,
