@@ -374,20 +374,21 @@ app-plin .contactos-list {
   display: none !important;
 }
 
-/* En iPhone la barra de estado ocupa la parte superior del viewport.
-   Reservamos ese espacio solo en el acceso para que el encabezado no quede
-   debajo de la hora, la señal ni el Dynamic Island. Android queda intacto. */
-html[data-platform="iphone"] app-login-user .auth-screen {
-  height: 100svh !important;
-}
+/* Ajuste automático exclusivo de Safari/PWA en iPhone. El switch de modo de
+   plataforma conserva exactamente su comportamiento original. */
+@supports (-webkit-touch-callout: none) {
+  app-login-user .auth-screen {
+    height: 100svh !important;
+  }
 
-html[data-platform="iphone"] app-login-user .auth-hero {
-  height: calc(9.5vh + env(safe-area-inset-top, 0px)) !important;
-  padding-top: env(safe-area-inset-top, 0px) !important;
-}
+  app-login-user .auth-hero {
+    height: calc(9.5vh + env(safe-area-inset-top, 0px)) !important;
+    padding-top: env(safe-area-inset-top, 0px) !important;
+  }
 
-html[data-platform="iphone"] app-login-user .auth-card {
-  height: calc(90.5svh - env(safe-area-inset-top, 0px)) !important;
+  app-login-user .auth-card {
+    height: calc(90.5svh - env(safe-area-inset-top, 0px)) !important;
+  }
 }
 
 
