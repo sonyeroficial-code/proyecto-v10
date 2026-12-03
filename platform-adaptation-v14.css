@@ -395,6 +395,7 @@ app-plin .contactos-list {
      Se descuenta la misma medida abajo para conservar la altura completa. */
   #bcp-login-flow.lf-user-screen .lf-blue {
     padding-top: calc(12vh + env(safe-area-inset-top, 0px)) !important;
+    background-position-y: calc(-40vw + env(safe-area-inset-top, 0px)) !important;
   }
 
   #bcp-login-flow.lf-user-screen .lf-card {
