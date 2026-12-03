@@ -407,6 +407,12 @@ app-plin .contactos-list {
     height: calc(88dvh - var(--lf-iphone-shift)) !important;
   }
 
+  /* Separa el detalle de movimiento de la hora, señal y batería del iPhone. */
+  #bcp-movement-detail {
+    box-sizing: border-box !important;
+    padding-top: env(safe-area-inset-top, 0px) !important;
+  }
+
   /* Baja el contenido de monto y confirmación respetando el área segura del
      iPhone, sin agregar fondos ni cubrir el texto superior. */
   #bcp-bank-transfer-flow .bt-content {
