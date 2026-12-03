@@ -377,17 +377,20 @@ app-plin .contactos-list {
 /* Ajuste automático exclusivo de Safari/PWA en iPhone. El switch de modo de
    plataforma conserva exactamente su comportamiento original. */
 @supports (-webkit-touch-callout: none) {
-  app-login-user .auth-screen {
-    height: 100svh !important;
+  app-login-user .auth-screen,
+  app-cambiarpassword .auth-screen {
+    height: 100dvh !important;
   }
 
-  app-login-user .auth-hero {
+  app-login-user .auth-hero,
+  app-cambiarpassword .auth-hero {
     height: calc(9.5vh + env(safe-area-inset-top, 0px)) !important;
     padding-top: env(safe-area-inset-top, 0px) !important;
   }
 
-  app-login-user .auth-card {
-    height: calc(90.5svh - env(safe-area-inset-top, 0px)) !important;
+  app-login-user .auth-card,
+  app-cambiarpassword .auth-card {
+    height: calc(100dvh - 9.5vh - env(safe-area-inset-top, 0px)) !important;
   }
 }
 
