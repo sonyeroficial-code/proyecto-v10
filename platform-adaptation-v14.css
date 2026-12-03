@@ -75,13 +75,13 @@ html[data-platform="iphone"] app-constancia .bienvenida-box {
   min-height: 100svh !important;
   height: 100svh !important;
   overflow-y: auto !important;
-  background: #06359c !important;
+  background: linear-gradient(to bottom, #06359c 0 11.5vh, #fff 11.5vh 100%) !important;
 }
 
 html[data-platform="iphone"] app-constancia #recibo-content {
   position: relative !important;
-  min-height: calc(100svh - 13.5vh) !important;
-  margin-top: 13.5vh !important;
+  min-height: calc(100svh - 11.5vh) !important;
+  margin-top: 11.5vh !important;
   padding-top: 7.5vh !important;
   border-radius: 4vh 4vh 0 0 !important;
   box-sizing: border-box !important;
@@ -377,14 +377,16 @@ app-plin .contactos-list {
 /* Ajuste automático exclusivo de Safari/PWA en iPhone. El switch de modo de
    plataforma conserva exactamente su comportamiento original. */
 @supports (-webkit-touch-callout: none) {
-  /* En el comprobante, acerca la tarjeta al borde superior y conserva azul
-     únicamente el encabezado; el fondo inferior queda blanco y no tapa el
-     anuncio ni los controles. */
-  app-constancia .bienvenida-box {
+  /* Safari/iPhone aplica el comprobante corregido directamente, sin depender
+     del estado del switch de plataforma. */
+  html:root app-constancia .bienvenida-box {
+    min-height: 100svh !important;
+    height: 100svh !important;
+    overflow-y: auto !important;
     background: linear-gradient(to bottom, #06359c 0 11.5vh, #fff 11.5vh 100%) !important;
   }
 
-  app-constancia #recibo-content {
+  html:root app-constancia #recibo-content {
     min-height: calc(100svh - 11.5vh) !important;
     margin-top: 11.5vh !important;
   }
