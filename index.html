@@ -16,6 +16,49 @@
   <link rel="stylesheet" href="account-summary-v1.css?v=accountsummary5">
     
   <meta name="theme-color" content="#002A8D">
+  <script id="bcp-ios-status-sync">
+    (function () {
+      "use strict";
+      var BLUE = "#002A8D";
+      var WHITE = "#FFFFFF";
+      var scheduled = false;
+      var current = "";
+
+      function whiteScreenVisible() {
+        if (document.querySelector(".bt-processing")) return false;
+        return Boolean(document.querySelector(
+          "#bcp-login-flow.lf-key-wrap, #bcp-movement-detail, #bcp-bank-transfer-flow"
+        ));
+      }
+
+      function applyStatusColor() {
+        scheduled = false;
+        var color = whiteScreenVisible() ? WHITE : BLUE;
+        if (color === current) return;
+        current = color;
+        var theme = document.querySelector('meta[name="theme-color"]');
+        if (theme) theme.setAttribute("content", color);
+        document.documentElement.style.backgroundColor = color;
+        if (document.body) document.body.style.backgroundColor = color;
+      }
+
+      function scheduleStatusColor() {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(applyStatusColor);
+      }
+
+      new MutationObserver(scheduleStatusColor).observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["class", "id"]
+      });
+      document.addEventListener("DOMContentLoaded", scheduleStatusColor);
+      window.addEventListener("pageshow", scheduleStatusColor);
+      scheduleStatusColor();
+    })();
+  </script>
   <style id="bcp-launch-splash-style">
     #bcp-launch-splash{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#002A8D;opacity:1;visibility:visible;pointer-events:auto;animation:bcp-launch-splash-out .22s ease 1.35s forwards}
     #bcp-launch-splash img{display:block;width:min(48vw,330px);height:auto;max-height:24vh;object-fit:contain}
@@ -23,7 +66,6 @@
     @media (prefers-reduced-motion:reduce){#bcp-launch-splash{animation-duration:.01ms}}
   </style>
   <meta name="apple-mobile-web-app-captable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <style id="compact-session-notice">
     .logout-notice{position:relative!important;display:grid!important;grid-template-columns:28px minmax(0,1fr)!important;align-items:start!important;column-gap:9px!important;width:100%!important;min-height:0!important;margin:0 0 11px!important;padding:10px 36px 10px 10px!important;border-radius:13px!important;box-sizing:border-box!important}
     .logout-notice-close{position:absolute!important;top:6px!important;right:7px!important;z-index:2!important;width:25px!important;height:25px!important;padding:0!important;border:0!important;border-radius:8px!important;display:grid!important;place-items:center!important;color:#002a8d!important;background:rgba(0,42,141,.08)!important;font-size:17px!important;line-height:1!important}
