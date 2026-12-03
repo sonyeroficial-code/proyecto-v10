@@ -413,14 +413,20 @@ app-plin .contactos-list {
     padding-top: env(safe-area-inset-top, 0px) !important;
   }
 
-  /* Baja el contenido de monto y confirmación respetando el área segura del
-     iPhone, sin agregar fondos ni cubrir el texto superior. */
+  /* Coloca el encabezado de ambas etapas debajo de la hora del iPhone. */
+  #bcp-bank-transfer-flow .bt-page,
+  #bcp-bank-transfer-flow .btc-page {
+    padding-top: env(safe-area-inset-top, 0px) !important;
+  }
+
+  /* Conserva el espaciado original del contenido después de bajar la página
+     completa, evitando sumar dos veces el área segura. */
   #bcp-bank-transfer-flow .bt-content {
-    padding-top: calc(2.2vh + env(safe-area-inset-top, 0px)) !important;
+    padding-top: 2.2vh !important;
   }
 
   #bcp-bank-transfer-flow .btc-content {
-    padding-top: calc(2.8vh + env(safe-area-inset-top, 0px)) !important;
+    padding-top: 2.8vh !important;
   }
 
   /* En estas pantallas personalizadas, reserva el área de la hora y baja la
