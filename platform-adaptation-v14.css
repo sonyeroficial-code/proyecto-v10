@@ -413,6 +413,33 @@ app-plin .contactos-list {
     padding-top: env(safe-area-inset-top, 0px) !important;
   }
 
+  /* La pantalla Home solo se desplaza verticalmente. Evita que Safari mueva
+     toda la página hacia los lados o muestre el fondo al rebotar arriba. */
+  app-home {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow: hidden !important;
+  }
+
+  app-home .bienvenida-box {
+    width: 100% !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
+    overflow-x: clip !important;
+    overflow-y: auto !important;
+    overscroll-behavior: none !important;
+  }
+
+  /* Los carruseles conservan su propio movimiento horizontal. */
+  app-home .homenovedades,
+  app-home .promScroll {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overscroll-behavior-x: contain !important;
+  }
+
   /* Coloca el encabezado de ambas etapas debajo de la hora del iPhone. */
   #bcp-bank-transfer-flow .bt-page,
   #bcp-bank-transfer-flow .btc-page {
