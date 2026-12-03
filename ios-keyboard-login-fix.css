@@ -18,6 +18,13 @@ body {
   background: var(--login-blue) !important;
 }
 
+/* Solo las vistas blancas indicadas pueden pintar también el área segura de iPhone. */
+html.bcp-status-white,
+html.bcp-status-white body,
+body.bcp-status-white {
+  background: #fff !important;
+}
+
 app-root,
 app-login {
   display: block;
