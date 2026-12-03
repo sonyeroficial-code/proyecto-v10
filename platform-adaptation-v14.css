@@ -377,6 +377,18 @@ app-plin .contactos-list {
 /* Ajuste automático exclusivo de Safari/PWA en iPhone. El switch de modo de
    plataforma conserva exactamente su comportamiento original. */
 @supports (-webkit-touch-callout: none) {
+  /* En el comprobante, acerca la tarjeta al borde superior y conserva azul
+     únicamente el encabezado; el fondo inferior queda blanco y no tapa el
+     anuncio ni los controles. */
+  app-constancia .bienvenida-box {
+    background: linear-gradient(to bottom, #06359c 0 11.5vh, #fff 11.5vh 100%) !important;
+  }
+
+  app-constancia #recibo-content {
+    min-height: calc(100svh - 11.5vh) !important;
+    margin-top: 11.5vh !important;
+  }
+
   /* Baja el contenido de monto y confirmación respetando el área segura del
      iPhone, sin agregar fondos ni cubrir el texto superior. */
   #bcp-bank-transfer-flow .bt-content {
