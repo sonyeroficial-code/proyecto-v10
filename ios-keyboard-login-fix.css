@@ -12,22 +12,10 @@ html {
 
 body {
   width: 100%;
-  height: var(--login-height) !important;
-  min-height: var(--login-height) !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
   overflow: hidden !important;
   background: var(--login-blue) !important;
-}
-
-html::before {
-  content: "";
-  position: fixed;
-  z-index: 0;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: env(safe-area-inset-top, 0px);
-  background: var(--login-blue);
-  pointer-events: none;
 }
 
 app-root,
@@ -41,10 +29,19 @@ app-login .auth-screen {
   display: flex !important;
   flex-direction: column;
   width: 100% !important;
-  height: var(--login-height) !important;
+  height: 100dvh !important;
   min-height: 0 !important;
   overflow: hidden !important;
   background: #fff !important;
+}
+
+/* Safari amplía la página si un input usa menos de 16 px. */
+app-login input,
+app-login textarea,
+app-login select {
+  font-size: 16px !important;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 app-login .auth-hero {
@@ -65,5 +62,5 @@ app-login .auth-card {
 }
 
 body.ios-keyboard-open app-login .auth-card {
-  padding-bottom: 20px !important;
+  overscroll-behavior-y: contain;
 }
