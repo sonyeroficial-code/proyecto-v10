@@ -380,11 +380,13 @@ app-plin .contactos-list {
   /* En el comprobante conserva todo el diseño original. Únicamente reduce el
      espacio azul superior y evita que el fondo azul aparezca debajo. */
   html:root app-constancia .bienvenida-box {
+    min-height: 100dvh !important;
+    height: 100dvh !important;
     padding-bottom: 0 !important;
   }
 
   html:root app-constancia #recibo-content {
-    min-height: calc(100svh - 10.5vh) !important;
+    min-height: calc(100dvh - 10.5vh) !important;
     margin-top: 10.5vh !important;
     transform: none !important;
   }
