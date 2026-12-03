@@ -38,6 +38,10 @@
     root.innerHTML = content;
     document.body.classList.add('lf-active');
     document.body.appendChild(root);
+    if (typeof window.BCPSetStatusColor === 'function') {
+      var whiteScreen = className === 'lf-key-wrap' || className === 'lf-loading-wrap';
+      window.BCPSetStatusColor(whiteScreen ? '#FFFFFF' : '#002A8D', whiteScreen);
+    }
     return root;
   }
 

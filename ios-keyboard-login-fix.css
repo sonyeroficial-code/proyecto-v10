@@ -25,7 +25,7 @@ body.bcp-status-white {
   background: #fff !important;
 }
 
-/* Este elemento solo existe durante las dos pantallas blancas del acceso. */
+/* iPhone lee este borde y recibe el color actual de cada pantalla. */
 #bcp-ios-status-edge {
   position: fixed !important;
   z-index: 2147483646 !important;
@@ -35,7 +35,7 @@ body.bcp-status-white {
   display: block !important;
   width: 100% !important;
   height: 7px !important;
-  background: #fff !important;
+  background: var(--bcp-screen-status-color, var(--login-blue)) !important;
   pointer-events: none !important;
   border: 0 !important;
   opacity: 1 !important;
