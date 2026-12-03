@@ -25,7 +25,7 @@ body.bcp-status-white {
   background: #fff !important;
 }
 
-/* iOS 27 decide el color de su franja superior leyendo un elemento fijo real. */
+/* Este elemento solo existe durante las dos pantallas blancas del acceso. */
 #bcp-ios-status-edge {
   position: fixed !important;
   z-index: 2147483646 !important;
@@ -35,16 +35,11 @@ body.bcp-status-white {
   display: block !important;
   width: 100% !important;
   height: 7px !important;
-  background: var(--login-blue);
+  background: #fff !important;
   pointer-events: none !important;
   border: 0 !important;
   opacity: 1 !important;
   transform: translateZ(0);
-}
-
-html.bcp-status-white #bcp-ios-status-edge,
-body.bcp-status-white #bcp-ios-status-edge {
-  background: #fff !important;
 }
 
 app-root,
