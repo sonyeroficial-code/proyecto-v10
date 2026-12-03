@@ -379,8 +379,14 @@ app-plin .contactos-list {
 @supports (-webkit-touch-callout: none) {
   /* En el comprobante conserva todo el diseño original. Únicamente reduce el
      espacio azul superior y evita que el fondo azul aparezca debajo. */
+  html:root app-constancia .bienvenida-box {
+    padding-bottom: 0 !important;
+  }
+
   html:root app-constancia #recibo-content {
-    transform: translateY(-3vh) !important;
+    min-height: calc(100svh - 10.5vh) !important;
+    margin-top: 10.5vh !important;
+    transform: none !important;
   }
 
   /* Baja el contenido de monto y confirmación respetando el área segura del
