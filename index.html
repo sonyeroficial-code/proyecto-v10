@@ -24,16 +24,55 @@
       var scheduled = false;
       var current = "";
 
-      function whiteScreenVisible() {
-        if (document.querySelector(".bt-processing")) return false;
-        return Boolean(document.querySelector(
+      function colorFromElement(element) {
+        while (element && element.nodeType === 1) {
+          var style = getComputedStyle(element);
+          var match = style.backgroundColor.match(
+            /rgba?\(\s*([\d.]+)[, ]+\s*([\d.]+)[, ]+\s*([\d.]+)(?:\s*[,/]\s*([\d.]+))?\s*\)/i
+          );
+          if (match && (match[4] === undefined || Number(match[4]) > 0.25)) {
+            var luminance = Number(match[1]) * 0.2126 +
+              Number(match[2]) * 0.7152 + Number(match[3]) * 0.0722;
+            return luminance > 205 ? WHITE : BLUE;
+          }
+          if (style.backgroundImage && style.backgroundImage !== "none") return BLUE;
+          element = element.parentElement;
+        }
+        return "";
+      }
+
+      function detectedStatusColor() {
+        if (document.querySelector(".bt-processing")) return BLUE;
+        if (document.querySelector(
           "#bcp-login-flow.lf-key-wrap, #bcp-movement-detail, #bcp-bank-transfer-flow"
-        ));
+        )) return WHITE;
+        if (document.querySelector(
+          "#bcp-login-flow.lf-user-screen, app-home, app-operaciones, app-para-ti, " +
+          "app-configuracion, app-cuenta, app-registrar, app-constancia, " +
+          "#account-summary-screen, #classic-tools-layout, .auth-screen"
+        )) return BLUE;
+
+        var y = 2;
+        if (document.body) {
+          var probe = document.createElement("span");
+          probe.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;" +
+            "width:0;height:env(safe-area-inset-top,0px)";
+          document.body.appendChild(probe);
+          y += probe.getBoundingClientRect().height;
+          probe.remove();
+        }
+        y = Math.min(Math.max(y, 1), Math.max(window.innerHeight - 1, 1));
+        var points = [window.innerWidth / 2, 12, Math.max(window.innerWidth - 12, 1)];
+        for (var index = 0; index < points.length; index += 1) {
+          var detected = colorFromElement(document.elementFromPoint(points[index], y));
+          if (detected) return detected;
+        }
+        return BLUE;
       }
 
       function applyStatusColor() {
         scheduled = false;
-        var color = whiteScreenVisible() ? WHITE : BLUE;
+        var color = detectedStatusColor();
         if (color === current) return;
         current = color;
         var theme = document.querySelector('meta[name="theme-color"]');
@@ -56,6 +95,10 @@
       });
       document.addEventListener("DOMContentLoaded", scheduleStatusColor);
       window.addEventListener("pageshow", scheduleStatusColor);
+      window.addEventListener("popstate", scheduleStatusColor);
+      window.addEventListener("hashchange", scheduleStatusColor);
+      window.addEventListener("orientationchange", scheduleStatusColor);
+      window.addEventListener("resize", scheduleStatusColor);
       scheduleStatusColor();
     })();
   </script>
