@@ -386,8 +386,8 @@ app-plin .contactos-list {
   }
 
   html:root app-constancia #recibo-content {
-    min-height: calc(100dvh - 10.5vh) !important;
-    margin-top: 10.5vh !important;
+    min-height: calc(100dvh - 9.8vh) !important;
+    margin-top: 9.8vh !important;
     transform: none !important;
   }
 
