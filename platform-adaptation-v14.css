@@ -394,12 +394,17 @@ app-plin .contactos-list {
   /* La bienvenida externa empieza después del área de la hora del iPhone.
      Se descuenta la misma medida abajo para conservar la altura completa. */
   #bcp-login-flow.lf-user-screen .lf-blue {
-    padding-top: calc(12vh + env(safe-area-inset-top, 0px)) !important;
-    background-position-y: calc(-40vw + env(safe-area-inset-top, 0px)) !important;
+    --lf-iphone-shift: 4.3vh;
+    padding-top: calc(12vh + var(--lf-iphone-shift)) !important;
+    background-position-y: calc(-40vw + var(--lf-iphone-shift)) !important;
+  }
+
+  #bcp-login-flow.lf-user-screen .lf-top {
+    top: env(safe-area-inset-top, 0px) !important;
   }
 
   #bcp-login-flow.lf-user-screen .lf-card {
-    height: calc(88dvh - env(safe-area-inset-top, 0px)) !important;
+    height: calc(88dvh - var(--lf-iphone-shift)) !important;
   }
 
   /* Baja el contenido de monto y confirmación respetando el área segura del
