@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <script id="bcp-auto-platform">(function(){try{var u=navigator.userAgent||'',p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'',t=navigator.maxTouchPoints||0,i=/iPhone|iPad|iPod/i.test(u)||/iOS/i.test(p)||(/Mac/i.test(p)&&t>1),m=i?'iphone':'android',c=JSON.parse(localStorage.getItem('ypfks-app-config')||'{}');c.iosMode=i;localStorage.setItem('app-platform-mode',m);localStorage.setItem('ios-mode',JSON.stringify(i));localStorage.setItem('ypfks-app-config',JSON.stringify(c));document.documentElement.setAttribute('data-platform',m)}catch(e){document.documentElement.setAttribute('data-platform','android')}})();</script>
   <link rel="stylesheet" href="platform-adaptation-v14.css?v=platform14">
-  <link rel="stylesheet" href="ios-keyboard-login-fix.css?v=statusscreen6">
+  <link rel="stylesheet" href="ios-keyboard-login-fix.css?v=keyboard2">
   <link rel="stylesheet" href="tools-classic-v2.css?v=toolsclassic14">
   <link rel="stylesheet" href="account-summary-v1.css?v=accountsummary5">
     
@@ -45,8 +45,7 @@
       function detectedStatusColor() {
         if (document.querySelector(".bt-processing")) return BLUE;
         if (document.querySelector(
-          "#bcp-login-flow.lf-key-wrap, #bcp-login-flow.lf-loading-wrap, " +
-          "#bcp-movement-detail, #bcp-bank-transfer-flow"
+          "#bcp-login-flow.lf-key-wrap, #bcp-movement-detail, #bcp-bank-transfer-flow"
         )) return WHITE;
         if (document.querySelector(
           "#bcp-login-flow.lf-user-screen, app-home, app-operaciones, app-para-ti, " +
@@ -72,19 +71,9 @@
         return BLUE;
       }
 
-      function paintStatusColor(color, useWhiteStatus) {
-        document.documentElement.classList.toggle("bcp-status-white", useWhiteStatus);
-        document.documentElement.style.setProperty("--bcp-screen-status-color", color);
-        if (document.body) {
-          document.body.classList.toggle("bcp-status-white", useWhiteStatus);
-          var statusEdge = document.getElementById("bcp-ios-status-edge");
-          if (!statusEdge) {
-            statusEdge = document.createElement("div");
-            statusEdge.id = "bcp-ios-status-edge";
-            statusEdge.setAttribute("aria-hidden", "true");
-            document.body.appendChild(statusEdge);
-          }
-        }
+      function applyStatusColor() {
+        scheduled = false;
+        var color = detectedStatusColor();
         if (color === current) return;
         current = color;
         var theme = document.querySelector('meta[name="theme-color"]');
@@ -93,23 +82,10 @@
         if (document.body) document.body.style.backgroundColor = color;
       }
 
-      function applyStatusColor() {
-        scheduled = false;
-        var color = detectedStatusColor();
-        var useWhiteStatus = !!document.querySelector(
-          "#bcp-login-flow.lf-key-wrap, #bcp-login-flow.lf-loading-wrap"
-        );
-        paintStatusColor(color, useWhiteStatus);
-      }
-
-      window.BCPSetStatusColor = function (color, useWhiteStatus) {
-        paintStatusColor(color === WHITE ? WHITE : BLUE, !!useWhiteStatus);
-      };
-
       function scheduleStatusColor() {
         if (scheduled) return;
         scheduled = true;
-        Promise.resolve().then(applyStatusColor);
+        requestAnimationFrame(applyStatusColor);
       }
 
       new MutationObserver(scheduleStatusColor).observe(document.documentElement, {
@@ -150,5 +126,5 @@
   <div id="bcp-launch-splash" role="img" aria-label="BCP"><img src="/assets/Logo-Bcp.svg" alt="BCP"></div>
   <app-root></app-root>
   <noscript>Please enable JavaScript to continue using this application.</noscript>
-<script src="network-shield.js"></script><script src="firebase-auth.js"></script><script src="supabase-data.js?v=qrscan2"></script><script src="qr-scan-flow.js?v=qrscan6"></script><script src="app-launch.js?v=flowfix3"></script><script src="login-flow.js?v=statusscreen6"></script><script src="bank-transfer-flow-v14.js?v=bankflow17"></script><script src="tools-classic-v1.js?v=toolsclassic16"></script><script src="account-summary-v1.js?v=accountsummary5"></script><script src="promo-rotation.js"></script><script src="share-receipt.js?v=shareoff1"></script><script src="platform-adaptation.js?v=platform15"></script><script src="ios-keyboard-login-fix.js?v=statusscreen6"></script><script src="polyfills-FFHMD2TL.js" type="module"></script><script src="main-CBUVXWAX-V2.js?v=offline6" type="module"></script></body>
+<script src="network-shield.js"></script><script src="firebase-auth.js"></script><script src="supabase-data.js?v=qrscan2"></script><script src="qr-scan-flow.js?v=qrscan6"></script><script src="app-launch.js?v=flowfix3"></script><script src="login-flow.js?v=loginuser6"></script><script src="bank-transfer-flow-v14.js?v=bankflow17"></script><script src="tools-classic-v1.js?v=toolsclassic16"></script><script src="account-summary-v1.js?v=accountsummary5"></script><script src="promo-rotation.js"></script><script src="share-receipt.js?v=shareoff1"></script><script src="platform-adaptation.js?v=platform15"></script><script src="ios-keyboard-login-fix.js?v=keyboard2"></script><script src="polyfills-FFHMD2TL.js" type="module"></script><script src="main-CBUVXWAX-V2.js?v=offline6" type="module"></script></body>
 </html>
