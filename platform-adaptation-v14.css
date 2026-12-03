@@ -378,18 +378,24 @@ app-plin .contactos-list {
    plataforma conserva exactamente su comportamiento original. */
 @supports (-webkit-touch-callout: none) {
   app-login-user .auth-screen,
-  app-cambiarpassword .auth-screen {
+  app-cambiarpassword .auth-screen,
+  app-recuperar-password .auth-screen,
+  app-registrar-user .auth-screen {
     height: 100dvh !important;
   }
 
   app-login-user .auth-hero,
-  app-cambiarpassword .auth-hero {
+  app-cambiarpassword .auth-hero,
+  app-recuperar-password .auth-hero,
+  app-registrar-user .auth-hero {
     height: calc(9.5vh + env(safe-area-inset-top, 0px)) !important;
     padding-top: env(safe-area-inset-top, 0px) !important;
   }
 
   app-login-user .auth-card,
-  app-cambiarpassword .auth-card {
+  app-cambiarpassword .auth-card,
+  app-recuperar-password .auth-card,
+  app-registrar-user .auth-card {
     height: calc(100dvh - 9.5vh - env(safe-area-inset-top, 0px)) !important;
   }
 }
